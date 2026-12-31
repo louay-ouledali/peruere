@@ -1,0 +1,9 @@
+.ask-me { padding: 20px 22px 18px; } .ask-one { display: grid; gap: 12px; }
+.ask-one header { display: flex; align-items: flex-start; gap: 16px; } .ask-one h2 { flex: 1; font-size: 18px; line-height: 1.35; } .ask-one header > span { flex: none; display: flex; align-items: center; gap: 6px; min-height: 24px; color: var(--soft); font-size: 13px; }
+.ask-options { display: grid; gap: 2px; margin-inline: -10px; }
+.ask-options > button { display: flex; align-items: center; gap: 14px; padding: 9px 10px; border-radius: 12px; text-align: left; transition: background 0.12s; } .ask-options > button:hover:not(:disabled), .ask-options > button:focus-visible { background: var(--fill); }
+.ask-options i { flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-content: center; font: 600 13.5px/1 var(--title); background: var(--fill-2); color: var(--soft); transition: background 0.12s, color 0.12s; } .ask-options button:hover:not(:disabled) i { color: var(--ink); } .ask-options i .icon { width: 16px; height: 16px; }
+.ask-options [aria-checked='true'] i { background: var(--accent); color: var(--on); } .ask-options b { display: block; color: var(--ink); font-weight: 550; overflow-wrap: anywhere; } .ask-options small { display: block; font-size: 13.5px; color: var(--soft); overflow-wrap: anywhere; }
+.ask-one footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; } .ask-one footer p { flex: 1 1 200px; }
+.asked-lines { display: grid; gap: 8px; margin-block: 4px 14px; } .asked-lines p { display: grid; gap: 1px; } .asked-lines span { color: var(--soft); font-size: 14px; } .asked-lines b { color: var(--ink); font-weight: 550; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .ask-options > button { min-height: 48px; } .ask-options i:empty { width: 20px; height: 20px; border-radius: 50%; margin-inline: 4px; } }

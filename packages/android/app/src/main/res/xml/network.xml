@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing leaves unencrypted. Who the computer is, is told by its key (OnlyThisKey), so no public list of certificates is asked. -->
+<network-security-config><base-config cleartextTrafficPermitted="false"><certificateTransparency enabled="false" /></base-config></network-security-config>

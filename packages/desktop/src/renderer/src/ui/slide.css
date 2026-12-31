@@ -1,0 +1,6 @@
+/* Every slider of the app: a thin line, and the star of the logo where one holds it. */
+.slide { width: 100%; min-width: 0; display: grid; gap: 2px; font-size: 13px; color: var(--soft); } .slide > span { display: flex; justify-content: space-between; gap: 12px; } .slide em { font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type='range'] { width: 100%; height: 24px; margin: 0; border-radius: 6px; appearance: none; background: linear-gradient(to right, var(--ink) var(--at, 50%), var(--fill-2) var(--at, 50%)) center / calc(100% - 4px) 2px no-repeat; cursor: pointer; }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; background: var(--accent-text); clip-path: path('M11.00 0.00C11.54 6.53 14.38 9.80 20.26 10.56C14.38 11.33 11.54 14.81 11.00 22.00C10.46 14.81 7.62 11.33 1.74 10.56C7.62 9.80 10.46 6.53 11.00 0.00Z'); transition: rotate 0.25s, scale 0.18s; }
+input[type='range']:hover::-webkit-slider-thumb { scale: 1.12; } input[type='range']:active::-webkit-slider-thumb { rotate: 45deg; scale: 1.2; } input[type='range']:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 1px; } input[type='range']:disabled { opacity: 0.45; cursor: default; }
+@media (prefers-reduced-motion: reduce) { input[type='range']::-webkit-slider-thumb { transition: none; } }

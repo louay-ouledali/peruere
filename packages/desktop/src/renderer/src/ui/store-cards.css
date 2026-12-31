@@ -1,0 +1,42 @@
+.chat-store-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  margin: 0.6rem 0;
+  /* The ground of a card in the store, without a line round it. */
+  background: var(--fill);
+  border-radius: 16px;
+  transition: background 0.14s;
+}
+.chat-store-card:hover { background: var(--fill-2); }
+.chat-store-open {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+.chat-store-open > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+.chat-store-open img {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.chat-store-open small:first-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-store-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.chat-store-card progress { flex: 1; min-width: 3rem; }

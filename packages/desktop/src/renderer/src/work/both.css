@@ -1,0 +1,5 @@
+/* One question to two models. Two columns, below each other when there is no room. */
+.both, .both-start { display: grid; gap: 10px; min-width: 0; container-type: inline-size; } .both-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px 28px; min-width: 0; }
+.both-start label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); } .both-start p { margin: 0; font-size: 13px; color: var(--soft); }
+.both article { display: grid; align-content: start; justify-items: start; gap: 8px; min-width: 0; } .both article > .prose { width: 100%; min-width: 0; } .both h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 500; color: var(--soft); } .both article > p { margin: 0; font-size: 13px; color: var(--soft); }
+.both-asked { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); } .both-foot { display: flex; flex-wrap: wrap; gap: 6px; }

@@ -1,0 +1,4 @@
+/* An answer as a talk between two: the button, how far it is, and the line that is spoken now. */
+.listen { display: flex; align-items: flex-start; gap: 16px; margin: 18px 0 6px; padding: 15px 18px 13px 15px; border-radius: 17px; background: var(--plate); } .listen > .icon-button { flex: none; margin-top: 2px; } .listen > div { flex: 1; min-width: 0; }
+.listen p { min-height: 44px; margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .listen.on p { color: var(--ink); }
+.listen-wait { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; font-size: 14.5px; color: var(--soft); }

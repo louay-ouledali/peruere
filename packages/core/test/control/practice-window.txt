@@ -1,0 +1,26 @@
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+$done = New-Object System.Collections.ArrayList
+$f = New-Object Windows.Forms.Form; $f.Text = 'Practice window'; $f.Size = New-Object Drawing.Size(520, 560); $f.StartPosition = 'Manual'; $f.Location = New-Object Drawing.Point(60, 60)
+function Add($c, $x, $y, $w, $h) { $c.Location = New-Object Drawing.Point($x, $y); $c.Size = New-Object Drawing.Size($w, $h); $f.Controls.Add($c); $c }
+$log = Add (New-Object Windows.Forms.Label) 10 490 480 20; $log.Text = 'Nothing yet'
+$say = { param($t) $log.Text = $t; [Console]::Out.WriteLine($t); [Console]::Out.Flush() }
+$l = Add (New-Object Windows.Forms.Label) 10 14 60 20; $l.Text = 'Name'
+$name = Add (New-Object Windows.Forms.TextBox) 80 10 200 24; $name.AccessibleName = 'Name'
+$pw = Add (New-Object Windows.Forms.TextBox) 80 40 200 24; $pw.AccessibleName = 'Password'; $pw.UseSystemPasswordChar = $true
+$save = Add (New-Object Windows.Forms.Button) 300 10 90 26; $save.Text = 'Save'; $save.Add_Click({ & $say ('saved ' + $name.Text) })
+$off = Add (New-Object Windows.Forms.Button) 400 10 90 26; $off.Text = 'Not now'; $off.Enabled = $false
+$del = Add (New-Object Windows.Forms.Button) 300 40 190 26; $del.Text = 'Delete everything'; $del.Add_Click({ $r = [Windows.Forms.MessageBox]::Show($f, 'Really delete?', 'Question', 'YesNo'); & $say ('delete ' + $r) })
+$check = Add (New-Object Windows.Forms.CheckBox) 10 74 200 24; $check.Text = 'Remember me'; $check.Add_CheckedChanged({ & $say ('remember ' + $check.Checked) })
+$combo = Add (New-Object Windows.Forms.ComboBox) 220 74 150 24; $combo.AccessibleName = 'Colour'; $combo.DropDownStyle = 'DropDownList'; [void]$combo.Items.AddRange(@('Red', 'Green', 'Blue')); $combo.SelectedIndex = 0; $combo.Add_SelectedIndexChanged({ & $say ('colour ' + $combo.SelectedItem) })
+$notes = Add (New-Object Windows.Forms.TextBox) 10 110 480 100; $notes.AccessibleName = 'Notes'; $notes.Multiline = $true; $notes.ScrollBars = 'Vertical'
+$list = Add (New-Object Windows.Forms.ListBox) 10 220 200 110; $list.AccessibleName = 'Files'; 1..60 | ForEach-Object { [void]$list.Items.Add("File $_") }; $list.Add_SelectedIndexChanged({ & $say ('file ' + $list.SelectedItem) })
+$tabs = Add (New-Object Windows.Forms.TabControl) 220 220 270 110; foreach ($t in 'First', 'Second') { $p = New-Object Windows.Forms.TabPage; $p.Text = $t; $q = New-Object Windows.Forms.Label; $q.Text = "This is the $t page"; $q.Location = New-Object Drawing.Point(10, 10); $q.Width = 200; $p.Controls.Add($q); $tabs.TabPages.Add($p) }
+$draw = Add (New-Object Windows.Forms.Panel) 10 340 480 60; $draw.BackColor = 'Navy'; $draw.Add_MouseClick({ & $say ('panel ' + $_.X + ' ' + $_.Y) })
+$rename = Add (New-Object Windows.Forms.Button) 10 410 150 26; $rename.Text = 'Change the name'; $rename.Add_Click({ $save.Text = 'Send to all'; & $say 'renamed' })
+$bar = New-Object Windows.Forms.MenuStrip; $bar.Dock = 'Bottom'; $m = New-Object Windows.Forms.ToolStripMenuItem 'File'; $o = New-Object Windows.Forms.ToolStripMenuItem 'Ask me'; $o.Add_Click({ $r = [Windows.Forms.MessageBox]::Show($f, 'Sure?', 'Question', 'YesNo'); & $say ('menu ' + $r) }); [void]$m.DropDownItems.Add($o); [void]$m.DropDownItems.Add('Close'); [void]$bar.Items.Add($m); $f.Controls.Add($bar)
+$name.Add_KeyDown({ if ($_.KeyCode -eq 'Return') { & $say ('enter ' + $name.Text) } })
+$f.KeyPreview = $true; $f.Add_KeyDown({ if ($_.Control -and $_.KeyCode -eq 'S') { & $say 'ctrl s' } })
+$t = New-Object Windows.Forms.Timer; $t.Interval = 90000; $t.Add_Tick({ $f.Close() }); $t.Start()
+$f.Add_Shown({ & $say 'ready' })
+[Windows.Forms.Application]::Run($f)

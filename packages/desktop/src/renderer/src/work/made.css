@@ -1,0 +1,10 @@
+/* What the AI made, beside the chat. The thing itself has the room, and only the picked part has a line around it. */
+.made { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; min-width: 0; min-height: 0; }
+.made-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; color: var(--soft); } .made-top b { flex: 1; min-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 14.5px; color: var(--ink); }
+.made-versions { display: inline-flex; align-items: center; gap: 2px; } .made-versions em { font-style: normal; font-variant-numeric: tabular-nums; }
+/* A page without a ground of its own expects a white one, whatever the theme is. */
+.made-frame { width: 100%; height: clamp(260px, 58vh, 820px); border: 0; border-radius: 8px; background: #fff; }
+.made-text { max-height: clamp(260px, 58vh, 820px); overflow: auto; } .made-text > [role="button"] { margin: 0 -8px; padding: 2px 8px; border-radius: 8px; cursor: pointer; } .made-text > [role="button"]:hover { background: var(--fill); } .made-text > [aria-pressed="true"] { background: var(--chosen); }
+.made-say { display: flex; gap: 8px; } .made-say .field { flex: 1; min-width: 0; }
+.made-list { display: grid; min-width: 0; } .made-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 -8px; padding: 6px 8px; border-radius: 8px; text-align: left; } .made-row:hover { background: var(--fill); }
+.made-row b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 450; font-size: 14.5px; } .made-row em { flex: none; font-style: normal; font-size: 12.5px; color: var(--faint); }

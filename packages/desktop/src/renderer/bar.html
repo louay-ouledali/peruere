@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ws://localhost:5190; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>The AI is using the computer</title>
+  </head>
+  <body>
+    <div class="bar" role="status"><span class="logo on" id="logo" aria-hidden="true"><span><i class="drawn" id="ring"></i></span><i class="drawn" id="mark"></i></span><p><b id="what"></b><span id="note"></span></p><button id="go" type="button"></button><button id="stop" type="button">Stop</button></div>
+    <script type="module" src="./src/bar.ts"></script>
+  </body>
+</html>

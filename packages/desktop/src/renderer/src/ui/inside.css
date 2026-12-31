@@ -1,0 +1,5 @@
+/* Ctrl F. The bar has a line of its own, so it hides nothing, and what was found is marked without a colour of its own. */
+.read:has(> .inside) { grid-template-rows: auto auto minmax(0, 1fr); } .side:has(> .inside) { grid-template-rows: 60px auto minmax(0, 1fr); } :is(.read, .side):has(> .inside) > :not(.inside, .chat-top, .side-top, .side-edge) { grid-row: 3; }
+.inside { grid-row: 2; justify-self: end; margin: 0 20px 10px; display: flex; align-items: center; gap: 2px; width: min(340px, calc(100% - 40px)); padding: 5px 6px 5px 14px; border-radius: 12px; background: var(--fill); animation: find-in 0.12s; }
+.inside input { flex: 1; min-width: 0; padding: 6px 0; border: 0; outline: 0; background: none; color: var(--ink); font-size: 14px; } .inside span[role='status'] { flex: none; margin: 0 6px; font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+::highlight(inside) { background-color: color-mix(in srgb, var(--ink) 24%, transparent); } ::highlight(inside-now) { background-color: var(--ink); color: var(--ground); }

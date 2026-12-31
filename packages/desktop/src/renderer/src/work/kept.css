@@ -1,0 +1,9 @@
+/* The small programs the user keeps. */
+.kept { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 226px), 1fr)); min-width: 0; margin-block: 22px 14px; align-items: start; }
+.kept-plate { position: relative; display: grid; gap: 3px; min-width: 0; min-height: 76px; padding: 16px 18px; border-radius: 16px; background: var(--fill); transition: background 0.14s; } .kept-plate:has(> .kept-open:hover) { background: var(--fill-2); } .kept-plate.open { grid-column: 1 / -1; background: var(--fill); }
+.kept-plate b { font: 550 15.5px/1.35 var(--title); color: var(--ink); overflow-wrap: anywhere; } .kept-plate small { font-size: 13.5px; line-height: 1.45; color: var(--soft); } .kept-plate .field { width: 100%; }
+/* The whole plate is the button, and only the small menu lies on it. */
+.kept-open { display: grid; gap: 3px; align-content: start; padding-right: 30px; text-align: left; } .kept-open::before { content: ''; position: absolute; inset: 0; border-radius: inherit; } .kept-plate > .more { position: absolute; top: 10px; right: 10px; } .kept-plate > .more .more-list { inset: calc(100% + 4px) 0 auto auto; width: 200px; }
+.kept-do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; }
+.kept-holds { position: relative; margin-top: 12px; } .kept-holds dl { max-height: 300px; margin: 0; overflow: auto; display: grid; } .kept-holds dl > div { display: grid; grid-template-columns: minmax(90px, 190px) minmax(0, 1fr); gap: 16px; padding: 7px 0; } .kept-holds dt { color: var(--soft); font-size: 14px; overflow-wrap: anywhere; } .kept-holds dd { margin: 0; color: var(--text); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.kept-new { display: flex; align-items: center; gap: 12px; background: none; border: 1px dashed var(--line); text-align: left; } .kept-new:hover { background: var(--fill); } .kept-new .icon { width: 19px; height: 19px; color: var(--soft); }

@@ -1,0 +1,105 @@
+# Builds and tests both systems and keeps the installers. Started by hand only, publishes nothing: at most it lays them into a draft.
+name: Installers
+on:
+  workflow_dispatch:
+    inputs:
+      windows:
+        description: Build the Windows installer too
+        type: boolean
+        default: false
+      draft:
+        description: Tag of a draft release that gets the Linux installers
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  # Beside the installer: a test that fails is seen, and there is still something to look at.
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.windows && '["ubuntu-22.04","windows-latest"]' || '["ubuntu-22.04"]') }}
+        part: [1, 2, 3, 4]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --shard=${{ matrix.part }}/4
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.windows && '["ubuntu-22.04","windows-latest"]' || '["ubuntu-22.04"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --test "packages/server/test/*.test.ts"
+      - run: node --test packages/desktop/test/pack.test.mjs packages/desktop/test/windows-setup.test.mjs
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.windows && '["ubuntu-22.04","windows-latest"]' || '["ubuntu-22.04"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Electron gets its program only when it is first started. The packing needs it before.
+      - run: node node_modules/electron/install.js
+      - run: npm run build
+      # What has no address (the picture program on Windows) is missing from a Windows installer made here, and it says so.
+      - run: node scripts/installer/bundled.ts fetch
+      - run: node scripts/installer/make.mjs "$RUNNER_TEMP/made"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Peruere-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/made/installer/*.exe
+            ${{ runner.temp }}/made/installer/*.AppImage
+            ${{ runner.temp }}/made/installer/*.deb
+          if-no-files-found: error
+      # Installed like a user would, started on a screen that nobody sees, and a picture of what stands there.
+      - name: Start it once
+        if: runner.os == 'Linux'
+        run: bash scripts/installer/try-linux.sh "$RUNNER_TEMP/made/installer" "$RUNNER_TEMP/look"
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Linux'
+        with:
+          name: Look-${{ matrix.os }}
+          path: ${{ runner.temp }}/look
+  # Apart from the building, so that nothing from outside runs with the right to write. Only when all is green, and never into a release that people see already.
+  draft:
+    if: inputs.draft != ''
+    needs: [tests, checks, installer]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.draft }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Peruere-ubuntu-22.04
+          path: made
+      - run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          cd made && sha256sum *.deb *.AppImage
+          gh release upload "$TAG" *.deb *.AppImage --clobber

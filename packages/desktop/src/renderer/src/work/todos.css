@@ -1,0 +1,5 @@
+/* Open notes in the code. "Do it" stays quiet until the hand or the keys are on its row. */
+.todos { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; } .todos > .link, .todos > .soft { margin: 8px 0 0; font-size: 13.5px; }
+.todo { display: flex; align-items: baseline; gap: 12px; margin: 0 -8px; padding: 0 8px; border-radius: 8px; } .todo:hover, .todo:focus-within { background: var(--fill); }
+.todo-place { flex: 1; min-width: 0; display: grid; gap: 1px; padding: 6px 0; text-align: left; } .todo-place b { font-weight: 450; font-size: 14.5px; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; } .todo-place small { font-size: 12.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } button.todo-place:hover b { color: var(--ink); }
+.todo > .link { flex: none; font-size: 13px; } .todo:not(:hover, :focus-within) > .link { text-decoration-color: transparent; color: var(--faint); }

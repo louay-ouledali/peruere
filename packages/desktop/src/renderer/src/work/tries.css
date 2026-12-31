@@ -1,0 +1,5 @@
+/* Two tries: before they begin, and side by side. */
+.tries-start { display: grid; gap: 12px; min-width: 0; } .tries-start p { margin: 0; font-size: 13.5px; color: var(--soft); } .tries-start label { display: grid; gap: 5px; min-width: 0; } .tries-start label > span { font-size: 13px; color: var(--soft); } .tries-start .field { width: 100%; } .tries-start textarea { resize: vertical; line-height: 1.5; }
+.tries-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 28px; } .tries { display: grid; gap: 14px; min-width: 0; } .tries section { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.tries h4 { margin: 0; font-size: 14.5px; font-weight: 500; color: var(--ink); } .tries p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--soft); } .tries .now { color: var(--accent-text); } .tries .tries-says { margin-top: 4px; color: var(--text); max-height: 7.5em; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tries-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }

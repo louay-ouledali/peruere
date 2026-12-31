@@ -1,0 +1,6 @@
+/* All places of a name. The code itself is what one reads, the number of the line stands quietly at the end. */
+.uses { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; } .uses > p { margin: 0; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; } .uses > .link { justify-self: start; font-size: 13.5px; }
+.uses form { display: flex; gap: 8px; align-items: center; } .uses form .field { flex: 1; min-width: 0; }
+.uses-all { display: grid; grid-template-columns: minmax(0, 1fr); } .uses-all h4 { margin: 10px 0 2px; font-weight: 450; font-size: 12.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.use { display: flex; align-items: center; gap: 8px; margin: 0 -8px; padding: 0 8px; border-radius: 8px; } .use:hover, .use:focus-within { background: var(--fill); } .use > input { flex: none; }
+.use-place { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 12px; padding: 4px 0; text-align: left; } .use-place code { flex: 1; min-width: 0; padding: 0; background: none; font-size: 12.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .use-place small { flex: none; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }

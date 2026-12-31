@@ -1,0 +1,6 @@
+/* The small window: one field and the answer below it. The window itself is the plate, so there is no frame. */
+html, body, #root { height: auto; }
+.quick { display: grid; -webkit-app-region: drag; } .quick > * { -webkit-app-region: no-drag; }
+.quick textarea { width: calc(100% - 44px); margin: 20px 22px; border: 0; outline: 0; resize: none; font-size: 18px; line-height: 28px; color: var(--ink); user-select: text; } .quick textarea::placeholder { color: var(--faint); }
+.quick-answer { display: grid; justify-items: start; gap: 10px; max-height: 392px; padding: 0 22px 18px; overflow: auto; user-select: text; } .quick-answer > .prose { width: 100%; min-width: 0; } .quick-answer > p { font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+.quick-answer > .quick-asked { max-height: 42px; overflow: hidden; color: var(--faint); } .quick-answer > button { font-size: 13px; color: var(--soft); } .quick-answer > button:hover { color: var(--ink); }

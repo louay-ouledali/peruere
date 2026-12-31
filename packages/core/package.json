@@ -1,0 +1,38 @@
+{
+  "name": "@app/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "dependencies": {
+    "@app/shared": "*",
+    "@modelcontextprotocol/client": "2.6.0",
+    "diff": "^10.0.1",
+    "docx": "9.21.0",
+    "fflate": "0.8.4",
+    "ignore": "^7.0.18",
+    "koffi": "^2",
+    "node-pty": "1.2.0-beta.19",
+    "onnxruntime-node": "^1.31.1",
+    "pdfjs-dist": "6.5.438",
+    "pptxgenjs": "4.0.1",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/ws": "^8"
+  },
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./protocol": "./src/server/protocol.ts",
+    "./paths": "./src/util/paths.ts",
+    "./worker": "./src/control/programs/worker.ts",
+    "./reader": "./src/files/reader.ts",
+    "./voice": "./src/talk/speaker/program.ts",
+    "./typing": "./src/voice/typing.ts",
+    "./still": "./src/util/still.ts",
+    "./certificate": "./src/phone/certificate.ts"
+  }
+}

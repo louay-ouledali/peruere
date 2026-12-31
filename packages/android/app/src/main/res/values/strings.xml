@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="locked">Locked</string>
+    <string name="unlock">Unlock</string>
+    <string name="unlock_title">Show your chats</string>
+    <string name="pair_title">Make a key for risky things</string>
+    <string name="old_webview">This phone’s Android System WebView is too old. Update it in your app store, then open this app again.</string>
+    <string name="scan_hint">On your computer, open the app, choose Phone, then Pair a phone. Point the camera at the code.</string>
+    <string name="scan_no_camera">The camera can’t be used right now.</string>
+    <string name="channel_question">Questions</string>
+    <string name="channel_news">Answers and errors</string>
+    <string name="channel_lasting">Connection to your computer</string>
+    <string name="lasting_open">Connected to your computer</string>
+    <string name="lasting_away">Your computer doesn’t answer</string>
+    <string name="lasting_stop">Turn off</string>
+    <string name="news_question">Needs your answer</string>
+    <string name="news_done">The answer is ready</string>
+    <string name="news_failed">The answer failed</string>
+    <string name="news_reminder">A reminder</string>
+</resources>

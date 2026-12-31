@@ -1,0 +1,9 @@
+:root { --ground: #000; --ink: #fff; --on: #fff; --soft: #bcbcc5; --accent: #b5142e; --accent-up: #c71633; --accent-line: #e61e3e; --flame: #d41836; --flame-up: #e41a3a; --mark-1: #f6f1f1; --mark-2: #d9d1d2; --mark-3: #cfc5c7; --mark-4: #9c8d91; --mark-5: #6a5a5e; }
+.logo { width: 50px; height: 50px; margin: 0 -2px 0 -8px; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: transparent; overflow: hidden; user-select: none; }
+.bar { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 12px 0 18px; border: 1px solid var(--accent-line); border-radius: 14px; background: var(--ground); color: var(--ink); font: 400 13px/1.35 'Inter Variable', 'Segoe UI', sans-serif; -webkit-app-region: drag; }
+p { flex: 1; min-width: 0; display: grid; } b { font-weight: 550; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } span { color: var(--soft); }
+button { height: 36px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius: 10px; background: none; color: var(--ink); font: inherit; font-weight: 550; cursor: pointer; -webkit-app-region: no-drag; transition: background 0.14s; }
+button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); } button[hidden] { display: none; }
+#stop { background: var(--accent); border-color: var(--accent); color: var(--on); } #stop:hover { background: var(--accent-up); }

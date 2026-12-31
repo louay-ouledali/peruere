@@ -1,0 +1,2 @@
+/* One thing to try, below the box on the start page. */
+.hint { display: flex; align-items: flex-start; gap: 10px; width: min(560px, 100% - 80px); margin: 26px auto 0; text-align: start; } .hint > div { flex: 1; } .hint-ways { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; } .hint p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--soft); } .hint b { display: block; font-weight: 550; color: var(--ink); } .hint .icon-button { flex: none; margin-top: -4px; }

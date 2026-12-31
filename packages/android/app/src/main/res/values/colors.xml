@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same as in styles.css: areas, and lines on black. -->
+<resources><color name="crimson">#850F22</color><color name="crimson_line">#C22A45</color><color name="black">#000000</color></resources>

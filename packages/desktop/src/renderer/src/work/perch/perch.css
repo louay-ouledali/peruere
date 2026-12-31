@@ -1,0 +1,7 @@
+/* Sizes and places only. What it looks like is drawn later. */
+html, body, #root { background: transparent !important; overflow: hidden; margin: 0; height: 100%; }
+.perch-face { position: absolute; width: 72px; height: 72px; padding: 8px; border: 0; background: transparent; touch-action: none; }
+.perch-panel { position: absolute; width: 320px; max-width: calc(100% - 80px); overflow: auto; box-sizing: border-box; padding: 12px; background: var(--ground); color: var(--ink); }
+.perch-panel p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.perch-panel button { display: block; width: 100%; text-align: left; }
+.perch-ready small { display: block; }

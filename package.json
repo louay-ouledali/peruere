@@ -1,0 +1,42 @@
+{
+  "name": "peruere",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Run AI models on your own computer, with or without a graphics card. Chat, code and more, tuned to your hardware.",
+  "license": "Apache-2.0",
+  "author": "Louay Ouledali",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "npm run build && npm start -w packages/desktop",
+    "dev": "npm run dev -w packages/desktop",
+    "core": "node packages/core/src/main.ts",
+    "build": "npm run build -w packages/desktop",
+    "typecheck": "tsc --noEmit -p packages/shared && tsc --noEmit -p packages/core && tsc --noEmit -p packages/desktop && tsc --noEmit -p packages/android/web && tsc --noEmit -p packages/server",
+    "test": "vitest run && node --test \"packages/server/test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "pdfjs-dist": {
+      "@napi-rs/canvas": "npm:https@1.0.0"
+    },
+    "pptxgenjs": {
+      "https": "1.0.0",
+      "image-size": "npm:https@1.0.0",
+      "@types/node": "$@types/node"
+    },
+    "docx": {
+      "@types/node": "$@types/node",
+      "fflate": "0.8.4"
+    }
+  }
+}

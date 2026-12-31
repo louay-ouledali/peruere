@@ -1,0 +1,2 @@
+/* What the user writes while the AI works. */
+.waiting-words { display: grid; justify-items: start; gap: 4px; min-width: 0; max-height: 180px; margin-bottom: 10px; overflow-y: auto; font-size: 14px; } .waiting-words > .why { font-size: 13px; color: var(--faint); } .waiting-words > div { display: flex; align-items: baseline; gap: 14px; max-width: 100%; } .waiting-words span { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--soft); } .waiting-words .link { flex: none; }

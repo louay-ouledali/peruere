@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+release/
+*.log
+*.tsbuildinfo
+.env*
+*.gguf
+*.partial
+.data/
+walks/
+packages/desktop/bundled/

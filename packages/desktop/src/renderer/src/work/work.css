@@ -1,0 +1,12 @@
+/* The list of tasks. Quiet: the only colour is the ring of the one that is being done. */
+.work { display: grid; gap: 2px; min-width: 0; } .work ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.work-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; width: calc(100% + 16px); margin: 0 -8px; padding: 6px 8px; border-radius: 8px; text-align: left; } button.work-row:hover { background: var(--fill); }
+.work-row i { font-style: normal; font-size: 13px; color: var(--faint); display: grid; justify-items: center; font-variant-numeric: tabular-nums; } .work-row i > .part-ring { align-self: center; translate: 0 3px; } .work-row i > .icon { width: 14px; height: 14px; translate: 0 2px; }
+.work-row b { font-weight: 450; font-size: 14.5px; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; } .work-row small { display: block; font-size: 13px; line-height: 1.45; color: var(--soft); overflow-wrap: anywhere; } .work-row em { font-style: normal; font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+.work-task.working b { color: var(--ink); font-weight: 500; } .work-task.done b, .work-task.skipped b { color: var(--soft); } .work-task.skipped b { text-decoration: line-through; text-decoration-color: var(--faint); } .work-task.look em, .work-task.failed em, .work-task.stopped em { color: var(--text); }
+.work-can, .work-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; } .work-can { gap: 4px; padding: 0 0 8px 18px; } .work-foot { padding-top: 8px; } .work-foot:empty { display: none; }
+.work-more { justify-self: start; padding: 4px 0 4px 30px; font-size: 13px; color: var(--soft); } .work-more:hover { color: var(--ink); }
+.work-words { padding: 4px 0 6px 30px; } .work-words .field { width: 100%; }
+.work-line { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; padding: 7px 8px; border-radius: 8px; text-align: left; } .work-line:hover { background: var(--fill); } .work-line b { flex: 1; min-width: 0; font-weight: 450; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .work-line span { font-size: 13px; color: var(--soft); white-space: nowrap; }
+.work .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.work .link { color: var(--soft); font-size: 13px; } .work .link:not(:hover) { text-decoration: none; } .work .link:hover { color: var(--ink); }

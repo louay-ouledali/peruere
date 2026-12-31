@@ -1,0 +1,6 @@
+/* Until it's right: what has to pass, and the line under the answer. */
+.until { display: grid; gap: 12px; min-width: 0; } .until > p { margin: 0; color: var(--soft); font-size: 13.5px; } .until label { display: grid; gap: 5px; min-width: 0; } .until label > span { font-size: 13px; color: var(--soft); } .until .field { width: 100%; }
+.until-checks { display: grid; } .until-checks button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 -8px; padding: 6px 8px; border-radius: 8px; text-align: left; } .until-checks button:hover { background: var(--fill); } .until-checks button[aria-checked="true"] { background: var(--chosen); }
+.until-checks b { font-weight: 450; font-size: 14.5px; color: var(--text); } .until-checks [aria-checked="true"] b { color: var(--ink); } .until-checks code { font-size: 12.5px; color: var(--faint); overflow-wrap: anywhere; }
+.until-limits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .until-foot { display: flex; align-items: center; gap: 16px; }
+.until-line { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--soft); overflow-wrap: anywhere; } .until-line.open { color: var(--text); }

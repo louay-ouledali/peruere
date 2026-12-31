@@ -1,0 +1,18 @@
+/* Pictures: the large picture on top of a card, the pictures of a model in a row, and the two parts of its page. */
+.card-top { display: block; aspect-ratio: 4 / 3; width: 100%; overflow: hidden; background: var(--fill); }
+.card-top img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-top > .card-blank { display: grid; place-content: center; height: 100%; font: 600 52px/1 var(--title); color: var(--text); background:
+  radial-gradient(38% 46% at var(--x) var(--y), color-mix(in oklab, var(--accent) 62%, transparent), transparent 72%),
+  radial-gradient(30% 34% at var(--x2) var(--y2), color-mix(in oklab, var(--accent-line) 38%, transparent), transparent 70%),
+  conic-gradient(from var(--turn) at var(--x) var(--y), transparent 0 18%, color-mix(in oklab, var(--accent) 22%, transparent) 26%, transparent 38% 100%), var(--deep, #0b0b0b); }
+.shop-card.topped { grid-template-rows: auto 1fr auto; }
+.page > .page-tabs { display: flex; gap: 34px; margin-bottom: 20px; }
+.page-tabs button { position: relative; font: 600 27px/1.35 var(--title); color: var(--faint); padding: 0 0 7px; } .page-tabs button:hover { color: var(--soft); } .page-tabs button[aria-selected='true'] { color: var(--ink); }
+.page-tabs button[aria-selected='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent-line); }
+.page > .drawn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.drawn-row button { flex: none; margin: 0; width: 180px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--fill); }
+.drawn-row button.large { width: 100%; aspect-ratio: auto; }
+.drawn-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drawn-row.one button { width: min(100%, 420px); aspect-ratio: 4 / 3; cursor: default; }
+.page > p.fine { margin-top: 18px; font-size: 13.5px; }
+.page > .slide + .model-actions { margin-top: 24px; }

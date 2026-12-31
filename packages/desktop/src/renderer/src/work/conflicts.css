@@ -1,0 +1,5 @@
+/* Two versions of the same lines, one below the other, because the side is narrow. */
+.conflicts { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; } .conflicts .soft { margin: 2px 0 6px; font-size: 13.5px; } .conflict-file { min-width: 0; padding: 4px 0 14px; }
+.conflict-name { margin: 0 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .conflict-name b { font-weight: 500; font-size: 14.5px; color: var(--ink); } .conflict-name small { margin-left: 8px; font-size: 12.5px; color: var(--faint); }
+.conflict-side > p { margin: 6px 0 0; font-size: 12.5px; color: var(--faint); } .conflict-side > .soft { margin: 2px 0 6px; } .conflict-side .diff { max-height: 220px; margin: 3px 0 6px; } .conflict-side .diff code { display: block; padding: 0 14px; color: var(--text); }
+.conflict-settled { align-items: center; } .conflict-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }

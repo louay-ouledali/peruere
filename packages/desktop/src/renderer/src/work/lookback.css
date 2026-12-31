@@ -1,0 +1,7 @@
+.look-days { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; }
+.look-own { display: flex; align-items: center; gap: 10px; color: var(--soft); } .look-own .field { width: 160px; }
+.look-kinds { margin-top: 14px; }
+.look-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 12px 16px; } .look-acts p { margin: 0 0 0 auto; }
+/* The paper is as wide as a sheet of A4 at its real size, and shrinks with the window. */
+.look-sheet { container-type: inline-size; transition: opacity 0.16s; } .look-sheet.busy { opacity: 0.6; }
+.look-paper { width: 794px; margin-inline: auto; zoom: min(1, calc(100cqw / 794px)); border-radius: 6px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 8px 30px rgb(0 0 0 / 0.12); }

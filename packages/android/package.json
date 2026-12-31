@@ -1,0 +1,9 @@
+{
+  "name": "@app/android",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": { "build": "vite build web" },
+  "devDependencies": { "@app/core": "*", "@app/desktop": "*", "@app/shared": "*" }
+}

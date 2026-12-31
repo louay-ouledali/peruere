@@ -1,0 +1,17 @@
+/* What begins a schedule, and those to begin with. */
+.begins { display: grid; justify-items: start; gap: 8px; } .begins .field { max-width: 100%; } .begins p { margin: 0; font-size: 13px; color: var(--soft); }
+
+
+/* A task out of a prompt. */
+.prompt-pick { justify-self: start; max-width: 100%; } .prompt-task { display: grid; justify-items: start; gap: 10px; min-width: 0; } .prompt-task p { margin: 0; font-size: 13px; color: var(--soft); } .prompt-task b { margin-right: 6px; font-weight: 450; font-size: 14.5px; color: var(--text); }
+.prompt-task label { display: grid; gap: 4px; width: 100%; font-size: 13px; color: var(--soft); } .prompt-task label .field { width: 100%; min-height: 0; resize: vertical; }
+/* A number inside its sentence, a command in full, and the further things that wake it. */
+.begins-count { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--soft); } .begins .begins-count .field { width: 92px; }
+.begins textarea.begins-command { width: 100%; height: auto; padding: 10px 12px; font: 13px/1.5 var(--mono); resize: vertical; }
+.begins-also { display: grid; gap: 8px; margin-top: 8px; } .begins-also > .said { font-size: 13.5px; color: var(--soft); }
+/* A command that is about to be allowed stands there in full. */
+.plan-allow { display: grid; gap: 8px; padding: 0 0 14px; font-size: 14px; color: var(--soft); } .plan-allow > p { margin: 0; }
+.plan-command pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; font: 13px/1.5 var(--mono); color: var(--ink); } .plan-command p { margin: 2px 0 6px; font-size: 13px; color: var(--soft); overflow-wrap: anywhere; }
+/* What an assistant did: one calm line for each run. */
+.did { display: grid; gap: 1px; width: 100%; padding: 9px 8px; margin: 0 -8px; border-radius: 8px; text-align: left; } button.did:hover { background: var(--fill); } .did > :first-child { font-size: 13px; color: var(--soft); } .did > :last-child { font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } .did > .failed:last-child { color: var(--accent-text); }
+.field.did-sheet { width: 100%; height: auto; min-height: 90px; padding: 11px 14px; font-size: 14.5px; line-height: 1.5; resize: vertical; field-sizing: content; max-height: 360px; margin-bottom: 8px; }

@@ -1,0 +1,28 @@
+/* What can be pressed looks like it. A page below another one has one title and its way back in the margin. A row that leads somewhere is pressed as a whole and ends with an arrow. Every button has a surface, every pressable word in a sentence a line below it. */
+.page > header { position: relative; } .page.below > header { margin-bottom: 10px; min-height: 44px; } .page.below > header h2 { font: 600 26px/1.2 var(--title); letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
+.way-back { position: absolute; left: -56px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-content: center; border-radius: 50%; color: var(--soft); transition: background 0.14s, color 0.14s; } .way-back:hover { color: var(--ink); background: var(--fill-2); } .way-back .icon { width: 20px; height: 20px; transition: translate 0.18s; } .way-back:hover .icon { translate: -2px 0; }
+.main-place .page.below { padding-top: 58px; } .main-place.searched .page.below { padding-top: 18px; } .main-place .page.below > header h2 { font-size: 32px; }
+@media (max-width: 940px) { .way-back { position: static; translate: none; flex: none; margin-left: -10px; } .page.below > header { gap: 6px; } }
+.row.leads { position: relative; isolation: isolate; } .row.leads::before { content: ''; position: absolute; inset: 0 -14px; border-radius: 12px; z-index: -1; transition: background 0.14s; } .row.leads:has(> div > h3 > .row-open:hover)::before { background: var(--fill); }
+.row-open { font: inherit; color: inherit; text-align: left; } .row-open::after { content: ''; position: absolute; inset: 0 -14px; border-radius: 12px; } .row-open:focus-visible { outline: none; } .row-open:focus-visible::after { outline: 2px solid var(--accent-line); outline-offset: -2px; }
+.row.leads > .icon { flex: none; width: 18px; height: 18px; color: var(--faint); transition: translate 0.18s, color 0.14s; } .row.leads:has(> div > h3 > .row-open:hover) > .icon { color: var(--ink); translate: 3px 0; } .row.leads .row-side, .row.leads p button, .row.leads p a { position: relative; z-index: 1; } .row.leads .row-side + .icon { margin-left: -16px; }
+.button.quiet.quiet { background: var(--fill); color: var(--text); } .button.quiet.quiet:hover:not(:disabled) { background: var(--fill-2); color: var(--ink); }
+.row-below > .button.quiet, .changes header > .button, .shelf > header .button { margin-inline: 0; }
+.link, .notes-bar .link, .draw .link, .part-of > header .link { text-decoration: underline; text-decoration-color: var(--faint); }
+.main-place:has(.page.below) .place-head { display: none; }
+.page > .button { width: max-content; margin-inline: 0; margin-left: max(36px, (100% - 780px) / 2); }
+.duo-way { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border-radius: 10px; text-align: left; } .duo-way:hover { background: var(--fill-2); } .duo-way .icon { flex: none; width: 19px; height: 19px; color: var(--soft); } :is(.duo-way, .duo-help) b { display: block; font-weight: 550; font-size: 14px; color: var(--ink); } :is(.duo-way, .duo-help) small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--soft); } .duo-help { margin: 10px 10px 6px; }
+/* In a narrow window the state at the bottom left has a place of its own beside the page. */
+@media (max-width: 1000px) { .shut .main-place, .shut .topics:not(.main-place) .page { padding-left: 58px; } }
+.page-waits { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: min(46vh, 380px); padding: 24px; text-align: center; color: var(--soft); } .page-waits[hidden] { display: none; }
+
+/* A word inside a sentence is underlined. One that stands alone and does something looks like the button it is, wherever it is. */
+button.link.link:not(p button, small button, .research-contents button), :is(button, a).link.alone { display: inline-flex; align-items: center; gap: 6px; min-height: var(--act, 28px); padding: 3px 11px; border-radius: 8px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 500; line-height: 1.35; text-align: start; text-decoration: none; transition: background 0.14s, color 0.14s; }
+button.link.link:not(p button, small button, .research-contents button):hover:not(:disabled), :is(button, a).link.alone:hover:not(:disabled), button.link.link:not(p button, small button)[aria-expanded='true'] { background: var(--fill-2); color: var(--ink); text-decoration: none; }
+button.link.link:disabled { opacity: 0.5; }
+.seek-also { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 14px auto 12px; color: var(--soft); font-size: 13.5px; } .seek-also > span { margin-right: 4px; } .main-place > .seek-also { margin: 6px auto 0; } .topics.topics:has(> .seek-also) { grid-template-rows: auto auto auto minmax(0, 1fr); } .topics:has(> .seek-also) > .topics-body { grid-row: -2 / -1; }
+/* A finished line and the button that belongs to it, side by side. */
+.said { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .said > span { min-width: 0; overflow-wrap: anywhere; } .returned.said { justify-content: center; } .news-quiet .said { justify-content: space-between; color: var(--ink); }
+/* Menu and Alerts lie over the foot of the window. Where the column of a page reaches them, the page ends above them. */
+@media (max-width: 1310px) { .topics-body { margin-bottom: 64px; } }
+@media (min-width: 1061px) { .shut .topics-body { margin-bottom: 0; } }

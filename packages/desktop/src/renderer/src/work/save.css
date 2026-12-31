@@ -1,0 +1,7 @@
+/* Saving a project, and its branches. */
+.save { display: grid; gap: 12px; min-width: 0; } .save label { display: grid; gap: 5px; min-width: 0; } .save label > span { font-size: 13px; color: var(--soft); } .save .field { width: 100%; } .save-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.save fieldset { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; } .save legend { padding: 0 0 6px; font-size: 13.5px; color: var(--text); } .save fieldset label { display: flex; align-items: baseline; gap: 8px; } .save fieldset span { overflow-wrap: anywhere; }
+.save-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--soft); }
+.branches { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; } .branches > p { margin: 0 0 8px; font-size: 13.5px; color: var(--soft); } .branches > button { display: grid; gap: 1px; margin: 0 -8px; padding: 6px 8px; border-radius: 8px; text-align: left; min-width: 0; } .branches > button:hover:not(:disabled) { background: var(--fill); } .branches > button[aria-current] { background: var(--chosen); } .branches > button:disabled { opacity: .55; }
+.branches b { font-weight: 450; font-size: 14.5px; color: var(--text); overflow-wrap: anywhere; } .branches [aria-current] b { color: var(--ink); } .branches small { font-size: 12.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.branches form { display: flex; gap: 8px; margin-top: 10px; } .branches .field { flex: 1; min-width: 0; }

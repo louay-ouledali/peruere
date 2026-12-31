@@ -1,0 +1,11 @@
+/* The field lies exactly over the painted lines: same letters, same height, same beginning. Its own words are not seen, only the hand in them. */
+.writing > div { position: relative; padding-bottom: 42px; } .writing .reader-piece { content-visibility: visible; } .writing .reader-piece span[data-n] { cursor: default; } .writing .reader-piece span[data-n]:hover { color: var(--faint); }
+.writing textarea { position: absolute; inset: 0 0 0 calc(var(--digits) + 26px); width: auto; min-width: 0; margin: 0; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden; font: inherit; tab-size: inherit; white-space: pre; background: none; color: transparent; caret-color: var(--ink); }
+.writing textarea::selection { color: transparent; background: color-mix(in srgb, var(--ink) 24%, transparent); }
+.reader-clash { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 13.5px; color: var(--text); } .reader-clash span { flex: 1 1 100%; }
+/* What is more than text. */
+.reader-page { flex: 1; min-height: 0; overflow: auto; margin: 0 -8px; padding: 0 8px 24px; outline-offset: -2px; font-size: 15px; } .reader-page > p { margin-top: 12px; font-size: 13px; }
+.reader-page img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; /* Seen only through a picture that lets it through. */ background: #8886; } .reader-page .prose > :first-child, .reader-page .prose > :first-child > :first-child { margin-top: 0; } .reader-top .button { margin: -8px 0; }
+.reader-table { border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; } .reader-table th { position: sticky; top: 0; padding: 0; background: var(--ground); text-align: left; } .reader-table th button { padding: 6px 18px 6px 0; font-weight: 550; color: var(--ink); white-space: nowrap; }
+.reader-table td { max-width: 340px; padding: 6px 18px 6px 0; border-top: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .reader-table .number { text-align: right; } .reader-table .number button { width: 100%; text-align: right; }
+.reader-list .reader-new { margin-top: 12px; color: var(--soft); } .reader-list .reader-new:hover { color: var(--ink); }

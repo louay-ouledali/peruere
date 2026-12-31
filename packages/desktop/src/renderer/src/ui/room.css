@@ -1,0 +1,8 @@
+/* What the model has in mind, drawn. The parts take the colours of the theme and its neighbour, each a step quieter. */
+.room-pop header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; } .room-pop header span { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.room-bar { display: flex; gap: 2px; height: 14px; margin: 14px 0 0; border-radius: 7px; overflow: hidden; background: var(--fill-2); } .room-bar i { min-width: 4px; }
+.room-pop i[data-part] { background: var(--accent-line); } .room-pop i[data-part='1'] { background: var(--accent-second); } .room-pop i[data-part='2'] { background: color-mix(in oklab, var(--accent-line) 45%, var(--soft)); } .room-pop i[data-part='3'] { background: color-mix(in oklab, var(--accent-second) 45%, var(--soft)); } .room-pop i[data-part='4'] { background: var(--text); } .room-pop i[data-part='5'] { background: var(--soft); } .room-pop i[data-part='6'] { background: color-mix(in srgb, var(--soft) 55%, transparent); }
+
+.room-pop section { margin: 20px -8px 0; } .room-pop h4 { margin: 0 8px 8px; font: 500 13.5px/1.4 var(--body); color: var(--soft); }
+
+.memory-pop.room-pop { width: 244px; display: grid; gap: 8px; padding: 14px 6px 6px; border-radius: 14px; } .room-pop > :is(header, .room-bar, .slide) { margin: 0 10px; width: auto; } .room-pop header span { font-size: 13px; } .room-pop header b { font: 500 13px/1.4 var(--body); color: var(--ink); } .room-pop .room-bar { height: 6px; border-radius: 3px; }
